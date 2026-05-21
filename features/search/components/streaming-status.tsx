@@ -25,12 +25,13 @@ export function StreamingStatus() {
   const completedCount = stepStatuses.filter((s) => s === "completed").length;
   const hasActive = stepStatuses.some((s) => s === "active");
   const hasFailed = stepStatuses.some((s) => s === "failed");
+  const isFinalResultComplete = nodes["final_result"] === "completed";
 
   let progress = (completedCount / pipelineSteps.length) * 100;
   if (hasActive && !hasFailed) {
     progress = ((completedCount + 0.5) / pipelineSteps.length) * 100;
   }
-  if (!isStreaming && completedCount === pipelineSteps.length) {
+  if (isFinalResultComplete) {
     progress = 100;
   }
 

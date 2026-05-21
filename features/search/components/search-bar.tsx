@@ -30,8 +30,7 @@ export function SearchBar() {
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSearch = () => {
     if (inputValue.trim()) {
       search(inputValue.trim());
       setShowSuggestions(false);
@@ -52,16 +51,22 @@ export function SearchBar() {
 
   return (
     <div className="relative w-full max-w-2xl">
-      <form onSubmit={handleSubmit} className="relative">
+      <div className="relative">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <Input
           ref={inputRef}
+          type="text"
           value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
             setShowSuggestions(true);
           }}
           onFocus={() => setShowSuggestions(true)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleSearch();
+            }
+          }}
           placeholder="Search places, restaurants, cafes..."
           className="pl-12 pr-24 h-14 rounded-2xl text-base shadow-md border-border/50 focus-visible:ring-2 focus-visible:ring-primary/20"
         />
@@ -86,15 +91,16 @@ export function SearchBar() {
             <Mic className="h-4 w-4" />
           </Button>
           <Button
-            type="submit"
+            type="button"
             size="icon"
             className="h-9 w-9 rounded-xl"
             disabled={!inputValue.trim() || isStreaming}
+            onClick={handleSearch}
           >
             <Search className="h-4 w-4" />
           </Button>
         </div>
-      </form>
+      </div>
 
       <AnimatePresence>
         {showSuggestions && !isStreaming && (
